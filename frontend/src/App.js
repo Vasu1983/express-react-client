@@ -1,19 +1,19 @@
 
+  
 import React, { useState } from 'react';
 import axios from 'axios';
-
 // The main component that contains the form and status display.
 const App = () => {
   // State variables for the form inputs and the status message.
   const [name, setName] = useState('');
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState('Type your name and message above.');
-    
+
   // Handle the form submission.
   const handleSubmit=async(e)=>{
     e.preventDefault();
     const data={name,message};
-    const response = await axios.post(process.env.SERVER_URL, data, {
+    const response = await axios.post("http://localhost:4000", data, {
       headers: { "Content-Type": 'application/json' },
       timeout: 5000 // Add a timeout to handle slow responses
     })
