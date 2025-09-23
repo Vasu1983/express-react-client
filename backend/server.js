@@ -3,9 +3,9 @@ const app=express();
 require('dotenv').config();
 const cors=require('cors');
 const PORT=process.env.PORT ||3000;
-app.use(cors({  origin:process.env.CLIENT_URL}));
+app.use(cors({  origin:'https://express-react-client.vercel.app'}));
 app.use((req, res, next) => {
-    res.setHeader('Access-Control-Allow-Origin', 'https://localhost:3000'); // Or '*' for public APIs
+    res.setHeader('Access-Control-Allow-Origin', 'https://express-react-client.vercel.app/'); // Or '*' for public APIs
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
     // res.setHeader('Access-Control-Allow-Credentials', 'true'); // If sending credentials
