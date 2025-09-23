@@ -60,7 +60,7 @@ const App = () => {
   return (
     <div className='flex flex-col items-center justify-center min-h-screen bg-gray-100 p-4 font-sans'>
       <div className='bg-white p-8 rounded-xl shadow-lg w-full max-w-md'>
-        <h1 className='text-3xl font-bold mb-6 text-center text-gray-800'>Env var: {process.env.REACT_APP_SERVER_URL}</h1>
+        <h1 className='text-3xl font-bold mb-6 text-center text-gray-800'>Env var: {process.env.REACT_APP_API_URL}</h1>
         <form onSubmit={handleSubmit} className='w-full'>
           <input
             type='text'
