@@ -151,3 +151,38 @@ legend {
   /* Or use flex: 1 for equal width */
   /* Other styling like border, padding, etc. */
 }
+.typing-container {
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  min-height: 100px; /* Ensure some height even when empty */
+  font-family: monospace;
+  font-size: 1.1em;
+  line-height: 1.5;
+  white-space: pre-wrap; /* Preserve whitespace and wrap long lines */
+}
+
+.loading, .error {
+  color: #555;
+  font-style: italic;
+}
+
+.error {
+  color: red;
+}
+
+.typing-text {
+  display: inline; /* Keep text and cursor on the same line */
+}
+
+.cursor {
+  font-weight: bold;
+  animation: blink-caret 1s step-end infinite;
+}
+
+/* The typing effect */
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: black; }
+}

@@ -1,22 +1,13 @@
 import { GoogleGenAI } from "@google/genai";
 // import LoadingSpinner from "./LoadingSpinner";
-import { useState } from "react";
+import { useState,useEffect,useRef } from "react";
 import { ClipLoader } from 'react-spinners';
-
-// async function main() {
-//   const response = await ai.models.generateContent({
-//     model: "gemini-2.5-flash",
-//     contents: "Explain how AI works in a few words",
-//   });
-//   console.log(response.text);
-
-
-// }
+const API_KEY = process.env.REACT_APP_API_KEY;
 const LoadingSpinner = () => {
-    return <ClipLoader size={50} color={'#3498db'} />;
+    return <ClipLoader size={50} color={'#ffffff'} />;
   };
 const Aiapp=()=>{
-    const ai = new GoogleGenAI({ apiKey: "AIzaSyARjB2_JfK5da1AqBZznvZ0pFwLEAkV94o" });
+    const ai = new GoogleGenAI({ apiKey: API_KEY });
     const [prompt,setPrompt]=useState();
     const[loading,setLoading]=useState(false);
     const[answer,setAnswer]=useState();
@@ -40,7 +31,7 @@ return(
     // <div className='flex flex-col items-center justify-center min-h-screen bg-gray-100 p-4 font-sans'>
     //   <div className='bg-white p-8 rounded-xl shadow-lg w-full max-w-md'>
     <div>
-        <h1 className='text-3xl font-bold mb-6 text-center text-gray-800'>AI Agent</h1>
+        <h1 className='text-3xl font-bold mb-6 text-center text-gray-800'>AI Agent </h1>
         <form onSubmit={handleSubmit} className='w-full'>
           
           <textarea
