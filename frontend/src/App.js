@@ -45,7 +45,7 @@ const App = () => {
         // The request was made but no response was received.
         // This often means the server is down or unreachable.
         setStatus('No response from Server or unreachable Server');
-        console.error("No response from server:", error.request);
+        console.error("Vasu...No response from server:", error.request);
       } else {
         // Something happened in setting up the request that triggered an error.
         setStatus('Error setting up request');
