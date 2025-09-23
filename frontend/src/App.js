@@ -9,7 +9,7 @@ const App = () => {
   const [name, setName] = useState('');
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState('Type your name and message above.');
-  const serverUrl = process.env.REACT_APP_SERVER_URL;
+  const serverUrl = process.env.REACT_APP_API_URL;
   // Handle the form submission.
   const handleSubmit=async(e)=>{
     e.preventDefault();
