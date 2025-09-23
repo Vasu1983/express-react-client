@@ -2,18 +2,19 @@
   
 import React, { useState } from 'react';
 import axios from 'axios';
+
 // The main component that contains the form and status display.
 const App = () => {
   // State variables for the form inputs and the status message.
   const [name, setName] = useState('');
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState('Type your name and message above.');
-
+  const serverUrl = process.env.REACT_APP_SERVER_URL;
   // Handle the form submission.
   const handleSubmit=async(e)=>{
     e.preventDefault();
     const data={name,message};
-    const response = await axios.post("http://localhost:4000", data, {
+    const response = await axios.post(serverUrl, data, {
       headers: { "Content-Type": 'application/json' },
       timeout: 5000 // Add a timeout to handle slow responses
     })
@@ -57,7 +58,7 @@ const App = () => {
   return (
     <div className='flex flex-col items-center justify-center min-h-screen bg-gray-100 p-4 font-sans'>
       <div className='bg-white p-8 rounded-xl shadow-lg w-full max-w-md'>
-        <h1 className='text-3xl font-bold mb-6 text-center text-gray-800'>Feedback Form</h1>
+        <h1 className='text-3xl font-bold mb-6 text-center text-gray-800'>{serverUrl}</h1>
         <form onSubmit={handleSubmit} className='w-full'>
           <input
             type='text'
