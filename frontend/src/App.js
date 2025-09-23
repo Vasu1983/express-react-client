@@ -14,7 +14,7 @@ const App = () => {
   const handleSubmit=async(e)=>{
     e.preventDefault();
     const data={name,message};
-    const response = await axios.post('https://express-react-client-vasu.vercel.app/', data, {
+    const response = await axios.post(serverUrl, data, {
       headers: { "Content-Type": 'application/json' },
       timeout: 5000 // Add a timeout to handle slow responses
     })
@@ -58,7 +58,7 @@ const App = () => {
   return (
     <div className='flex flex-col items-center justify-center min-h-screen bg-gray-100 p-4 font-sans'>
       <div className='bg-white p-8 rounded-xl shadow-lg w-full max-w-md'>
-        <h1 className='text-3xl font-bold mb-6 text-center text-gray-800'>{serverUrl}</h1>
+        <h1 className='text-3xl font-bold mb-6 text-center text-gray-800'>{process.env.REACT_APP_SERVER_URL}</h1>
         <form onSubmit={handleSubmit} className='w-full'>
           <input
             type='text'
