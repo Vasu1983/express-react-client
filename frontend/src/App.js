@@ -14,7 +14,7 @@ const App = () => {
   const handleSubmit=async(e)=>{
     e.preventDefault();
     const data={name,message};
-    const response = await axios.post(serverUrl, data, {
+    const response = await axios.post('https://express-react-client-vasu.vercel.app/', data, {
       headers: { "Content-Type": 'application/json' },
       timeout: 5000 // Add a timeout to handle slow responses
     })
