@@ -10,8 +10,7 @@ const App = () => {
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState('Type your name and message above.');
   const serverUrl = process.env.REACT_APP_API_URL;
-  // https://express-react-client-vasu.vercel.app/
-  // https://itsmevasu.vercel.app/
+
   // Handle the form submission.
   const handleSubmit=async(e)=>{
     e.preventDefault();
