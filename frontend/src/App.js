@@ -10,13 +10,15 @@ const App = () => {
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState('Type your name and message above.');
   const serverUrl = process.env.REACT_APP_API_URL;
+  // https://express-react-client-vasu.vercel.app/
+  // https://itsmevasu.vercel.app/
   // Handle the form submission.
   const handleSubmit=async(e)=>{
     e.preventDefault();
     const data={name,message};
     const response = await axios.post(serverUrl, data, {
       headers: { "Content-Type": 'application/json' },
-      timeout: 5000 // Add a timeout to handle slow responses
+      timeout: 50 // Add a timeout to handle slow responses
     })
     .then(response => {
       // This block runs when the request is successful (HTTP 2xx status code)
