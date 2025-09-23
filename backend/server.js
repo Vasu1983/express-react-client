@@ -27,4 +27,4 @@ app.post('/',(req,res)=>{
     console.log(req.body);
     res.json({Server_Response:'Hai ' + req.body.name + '! , '+ req.body.message});
     });
-module.exports =app;
+app.listen(PORT,()=>{console.log('Server is running')});
