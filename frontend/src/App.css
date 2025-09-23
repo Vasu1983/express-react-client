@@ -125,3 +125,14 @@ legend {
   font-size: 1.0rem;
   font-weight: bold;
 }
+.container {
+  display: flex; /* This is the key line */
+  justify-content: space-between; /* Optional: adds space between the items */
+  gap: 20px; /* Optional: adds a gap between items */
+}
+
+.item {
+  width: 50%; /* Each item takes up half the container's width */
+  /* Or use flex: 1 for equal width */
+  /* Other styling like border, padding, etc. */
+}

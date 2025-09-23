@@ -4,7 +4,7 @@ import axios from 'axios';
 // we must define the component's SVG inline. The import below would cause an error.
 // import { RefreshCcw } from 'lucide-react';
 
-const App = () => {
+const Feedback = () => {
   // State variables for the form inputs, status, and loading state.
   const [name, setName] = useState('');
   const [message, setMessage] = useState('');
@@ -124,4 +124,4 @@ const RefreshCcw = ({ size = 24, strokeWidth = 2, color = "currentColor", ...pro
   </svg>
 );
 
-export default App;
+export default Feedback;
