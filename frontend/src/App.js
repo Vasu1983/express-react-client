@@ -2,8 +2,13 @@
   
 import React, { useState } from 'react';
 import axios from 'axios';
+import Aiapp from './Aiagent';
+import Feedback  from './feedback';
+import './App.css'
 // The main component that contains the form and status display.
 const App = () => {
+  
+const serverUrl = process.env.REACT_APP_SERVER_URL;
   // State variables for the form inputs and the status message.
   const [name, setName] = useState('');
   const [message, setMessage] = useState('');
@@ -13,7 +18,7 @@ const App = () => {
   const handleSubmit=async(e)=>{
     e.preventDefault();
     const data={name,message};
-    const response = await axios.post("http://localhost:4000", data, {
+    const response = await axios.post(serverUrl, data, {
       headers: { "Content-Type": 'application/json' },
       timeout: 5000 // Add a timeout to handle slow responses
     })
@@ -55,41 +60,15 @@ const App = () => {
   }
 
   return (
-    <div className='flex flex-col items-center justify-center min-h-screen bg-gray-100 p-4 font-sans'>
-      <div className='bg-white p-8 rounded-xl shadow-lg w-full max-w-md'>
-        <h1 className='text-3xl font-bold mb-6 text-center text-gray-800'>Feedback Form</h1>
-        <form onSubmit={handleSubmit} className='w-full'>
-          <input
-            type='text'
-            name='name'
-            placeholder='Enter Name'
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            required
-            className='w-full p-3 mb-4 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500'
-          />
-          <textarea
-            name='message'
-            placeholder='Enter Message'
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            className='w-full p-3 mb-4 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[100px]'
-          />
-          <button
-            type='submit'
-            className='w-full p-3 bg-blue-600 text-white font-semibold rounded-md hover:bg-blue-700 transition-colors mb-6'
-          >
-            Submit
-          </button>
-        </form>
-        {/*
-          Adding a fixed height to the fieldset to prevent the layout from shifting.
-        */}
-        <fieldset className='border border-gray-300 rounded-lg p-4 min-h-[80px] flex flex-col justify-center'>
-          <legend className='px-2 font-medium text-gray-700'>{name || 'Status'}</legend>
-          <h3 className='text-lg text-gray-600'>{status}</h3>
-        </fieldset>
+    <div className='container'>
+       <div className='item'>
+      <Aiapp/>
       </div>
+      <div className='item'>
+      <Feedback/>
+      
+      </div>
+     
     </div>
   );
 };
