@@ -2,7 +2,6 @@
   
 import React, { useState } from 'react';
 import axios from 'axios';
-import Aiapp from './Aiagent';
 import './App.css'
 // The main component that contains the form and status display.
 const Feedback = () => {
@@ -62,7 +61,7 @@ const serverUrl = process.env.REACT_APP_SERVER_URL;
     <div className='flex flex-col items-center justify-center min-h-screen bg-gray-100 p-4 font-sans'>
        <div className='bg-white p-8 rounded-xl shadow-lg w-full max-w-md'>
    
-        <h1 className='text-3xl font-bold mb-6 text-center text-gray-800'>Feedback Form</h1>
+        <h1 className='text-3xl font-bold mb-6 text-center text-gray-800'>{serverUrl}</h1>
         <form onSubmit={handleSubmit} className='w-full'>
           <input
             type='text'
